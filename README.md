@@ -127,6 +127,48 @@ Typical run takes 30–60 seconds.
 - Debugging steps — the fix is in the commit
 - Vague hunches — only concrete, actionable facts get through
 
+## Recommended additions
+
+`/close` intentionally stops at memory writes. What to do with the rest of the working tree depends on your setup, so it's left for you to wire up. Here are the additions we run in our own copy and recommend if your workflow matches.
+
+### Git wrap-up step
+
+If you work inside a git repo and finish sessions with a stable commit/push/PR rhythm, add a final step to `SKILL.md` that asks whether to wrap up the working tree. We use roughly this shape:
+
+```markdown
+### Step 6 — Working-tree wrap-up (optional, ask before doing anything)
+
+After memory writes are complete, check whether there are uncommitted changes:
+
+    git status --short
+
+If the tree is dirty:
+1. Show the user a summary of what changed (file list + short diff stat).
+2. Propose a commit message based on the session's work.
+3. Ask: "Commit + push? (yes / edit message / skip)"
+4. On approval: stage, commit with the approved message, push to the tracking branch.
+5. If the project uses pull requests, offer to open one with `gh pr create`.
+
+If the tree is clean: skip silently.
+
+Never force-push. Never commit without showing the message first. Skip this step entirely if `git rev-parse --is-inside-work-tree` fails.
+```
+
+The reason this isn't in the shipped skill: a public user's git setup is unknowable. They might not be in a repo, might use GitLab/Bitbucket, might have a hooks-heavy workflow, might not want Claude touching git at all. Memory writes are universal; git workflow isn't. So the recommendation is: fork or copy, then add the step that fits your setup.
+
+### Other extensions worth considering
+
+- **Auto-tag commits with the memory items written.** A line in the commit message like `Wrote 3 memories: feedback_X, project_Y, reference_Z` makes the link between session and memory state easy to trace later.
+- **Drive/Notion/Obsidian sync.** If your project mirrors notes to an external store, add a step to push the new memory files there too.
+- **Daily summary append.** Append a one-line entry to a daily log file (e.g., `journal/YYYY-MM-DD.md`) summarizing what the session covered — separate from the memory writes.
+
+If you build one of these and it generalizes well, send a PR — happy to upstream useful additions.
+
+### How to edit your local copy
+
+- **Plugin install:** the cached copy lives at `~/.claude/plugins/cache/`. Edits there get overwritten on `/plugin marketplace update`. Better path: clone the repo, edit your fork, install from your fork.
+- **Manual install:** edit `~/.claude/skills/close/SKILL.md` (or `C:\Users\<you>\.claude\skills\close\SKILL.md` on Windows) directly. Restart Claude Code to pick up changes.
+
 ## Manual install (alternative)
 
 If you'd rather skip the plugin namespace and invoke the skill as a bare `/close` (no `close-plugin:` prefix), copy it into your skills folder directly:
