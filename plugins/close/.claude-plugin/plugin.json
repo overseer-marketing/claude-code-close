@@ -1,0 +1,5 @@
+{
+  "name": "close",
+  "description": "Session-closing skill. Scans the conversation for learnings, corrections, project updates, and process lessons. Proposes memory updates and CLAUDE.md additions. Interactive — the user approves each item before anything is written.",
+  "version": "1.0.0"
+}

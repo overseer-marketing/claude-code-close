@@ -1,0 +1,24 @@
+{
+  "name": "overseer-skills",
+  "description": "Claude Code skills published by Overseer Marketing.",
+  "owner": {
+    "name": "Overseer Marketing",
+    "email": "leon@overseermarketing.com"
+  },
+  "plugins": [
+    {
+      "name": "close",
+      "source": "./plugins/close",
+      "description": "Session-closing skill. Scans the conversation for learnings, corrections, project updates, and process lessons. Proposes memory updates and CLAUDE.md additions. Interactive — the user approves each item before anything is written.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Overseer Marketing"
+      },
+      "homepage": "https://github.com/overseer-marketing/claude-code-close",
+      "repository": "https://github.com/overseer-marketing/claude-code-close",
+      "license": "MIT",
+      "keywords": ["memory", "session", "productivity", "workflow"],
+      "category": "productivity"
+    }
+  ]
+}
